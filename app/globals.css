@@ -74,3 +74,16 @@ details.practice p { margin: 10px 0 2px; line-height: 2; }
 .leaflet-tooltip-pane .station-label { pointer-events: none; }
 @media (max-width: 640px) { .overlay { left: 10px; right: 10px; top: auto; bottom: 46px; max-width: none; } }
 .dark-tiles { filter: invert(1) hue-rotate(180deg) brightness(0.75) contrast(0.9) saturate(0.4); }
+/* the starting point */
+.start-marker { position: relative; }
+.start-marker .core { position: absolute; left: 6px; top: 6px; width: 16px; height: 16px; border-radius: 50%;
+  background: radial-gradient(circle at 40% 40%, #fffbe8 0%, #ffd36b 45%, #ff8a3d 100%);
+  box-shadow: 0 0 10px #ffb347, 0 0 22px rgba(255,140,60,.7); cursor: pointer; }
+.start-marker .pulse { position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%;
+  border: 2px solid rgba(255,170,80,.8); animation: start-pulse 2.4s ease-out infinite; pointer-events: none; }
+@keyframes start-pulse { 0% { transform: scale(.5); opacity: .9; } 100% { transform: scale(1.9); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .start-marker .pulse { animation: none; opacity: .5; } }
+.station-label.start { color: #ffc77a; font-weight: 700; font-size: 13px; }
+.hide-labels .station-label.start { display: block; }
+.legend .start-dot { display:inline-block; width:9px; height:9px; border-radius:50%; margin-left:6px; vertical-align: middle;
+  background: radial-gradient(circle, #fffbe8, #ffb347 60%, #ff8a3d); box-shadow: 0 0 6px #ffb347; }

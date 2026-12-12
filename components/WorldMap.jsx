@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useRef } from 'react';
-import { STATIONS, byId, END } from '../lib/stations.mjs';
+import { STATIONS, byId, START, END } from '../lib/stations.mjs';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -68,6 +68,14 @@ export default function WorldMap({ mode = 'journey', path = [], current, seekers
       const visited = new Set(path);
       for (const s of STATIONS) {
         const isCur = s.id === current;
+        if (s.id === START) {
+          // The starting point: a fire-coloured, gently pulsing mark, always labelled.
+          const icon = L.divIcon({ className: 'start-marker', html: '<span class="pulse"></span><span class="core"></span>', iconSize: [28, 28], iconAnchor: [14, 14] });
+          const m = L.marker([s.lat, s.lng], { icon, zIndexOffset: 1000, keyboard: false }).addTo(layer);
+          m.bindTooltip(`آغاز · ${s.name}`, { permanent: true, direction: 'top', offset: [0, -14], className: 'station-label start' });
+          if (onStation) m.on('click', () => latest.current.onStation(s.id));
+          continue;
+        }
         const m = L.circleMarker([s.lat, s.lng], {
           radius: isCur ? 9 : 6.5, color: '#f2c46d', weight: isCur ? 2 : 1,
           fillColor: visited.has(s.id) || isCur ? '#ffe4a8' : '#6b5a33', fillOpacity: 0.95, className: 'dot',

@@ -34,6 +34,7 @@ export default function Home() {
         </div>
         <div className="legend">
           <div><span></span>سند مستقیم &nbsp; <span className="m"></span>محل بحث &nbsp; <span className="w"></span>هم‌خوانی یا افسانه</div>
+          <div><b className="start-dot"></b>نقطه‌ی آغاز: زرتشت</div>
           <div><i></i>{seekers.length ? `${fa(seekers.length)} جوینده راه را رفته‌اند` : 'هنوز کسی راه را تا پایان نرفته'}</div>
         </div>
       </div>
