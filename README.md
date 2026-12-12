@@ -17,7 +17,7 @@ npm run dev                     # http://localhost:3000
 npm test                        # journey rules + data integrity
 ```
 
-Needs Node 22.5+ (built-in `node:sqlite`). Seekers' truths are stored in `data/truthmap.db`.
+Needs Node 22.13+ (built-in `node:sqlite`). Seekers' truths are stored in `data/truthmap.db`.
 
 ## Pages
 
