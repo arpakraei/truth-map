@@ -52,12 +52,20 @@ export default function WorldMap({ mode = 'journey', path = [], current, seekers
 
     if (mode === 'journey') {
       const walked = new Set(path.slice(1).map((id, i) => `${path[i]}>${id}`));
+      let i = 0;
       for (const s of STATIONS) {
         for (const n of s.next) {
           if (n.to === END) continue;
           const t = byId.get(n.to);
           const on = walked.has(`${s.id}>${t.id}`);
           L.polyline([[s.lat, s.lng], [t.lat, t.lng]], { color: on ? '#ffd98a' : '#f2c46d', ...LINE[n.confidence], ...(on ? { opacity: 0.95, weight: 2.4 } : {}) }).addTo(layer);
+          // A particle of light travelling along the clue, from this person to the next.
+          const flow = L.polyline([[s.lat, s.lng], [t.lat, t.lng]], { color: '#fff3c4', weight: 5.5, opacity: 1, lineCap: 'round', className: 'flow', interactive: false }).addTo(layer);
+          const el = flow.getElement();
+          if (el) {
+            el.setAttribute('pathLength', '100'); // dash sizes become % of the line, whatever its length
+            el.style.animationDelay = `${-((i++ * 0.73) % 1) * 4}s`;
+          }
         }
       }
       for (const t of seekers) {

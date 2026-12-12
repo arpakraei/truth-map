@@ -87,3 +87,7 @@ details.practice p { margin: 10px 0 2px; line-height: 2; }
 .hide-labels .station-label.start { display: block; }
 .legend .start-dot { display:inline-block; width:9px; height:9px; border-radius:50%; margin-left:6px; vertical-align: middle;
   background: radial-gradient(circle, #fffbe8, #ffb347 60%, #ff8a3d); box-shadow: 0 0 6px #ffb347; }
+/* particles of light moving along each clue */
+path.flow { stroke-dasharray: 0.01 99.99; stroke-dashoffset: 0; animation: flow 4s linear infinite; filter: drop-shadow(0 0 3px #ffd98a) drop-shadow(0 0 6px #ffb347); }
+@keyframes flow { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -100; } }
+@media (prefers-reduced-motion: reduce) { path.flow { animation: none; display: none; } }
