@@ -1,0 +1,23 @@
+{
+  "name": "truth-map",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "node --test tests/journey.test.mjs"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "leaflet": "1.9",
+    "next": "^15.5.29",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22.5"
+  }
+}
