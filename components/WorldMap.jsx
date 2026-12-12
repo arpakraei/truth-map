@@ -27,8 +27,9 @@ export default function WorldMap({ mode = 'journey', path = [], current, seekers
       if (cancelled || st.current.map) return;
       const map = L.map(box.current, { worldCopyJump: true, minZoom: 2, zoomControl: false, attributionControl: true })
         .setView(view?.center || [33, 20], view?.zoom || 2);
-      L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-        attribution: '&copy; OpenStreetMap &copy; CARTO', subdomains: 'abcd', maxZoom: 12,
+      // OpenStreetMap tiles need no key; a CSS filter (globals.css) turns them dark.
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>', maxZoom: 12, className: 'dark-tiles',
       }).addTo(map);
       st.current = { L, map, layer: L.layerGroup().addTo(map) };
       if (mode === 'journey' && className === 'full') L.control.zoom({ position: 'topright' }).addTo(map);
